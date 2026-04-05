@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    overflow:hidden;
+    background:#fff4f7;
+    font-family:Poppins, sans-serif;
+    border:8px solid #ffd6e7;
+    box-sizing:border-box;
+}
+
+/* CURVED TEXT */
+.curve{
+    position:absolute;
+    top:8%;
+    left:50%;
+    transform:translateX(-50%);
+    font-family:'Great Vibes', cursive;
+    font-size:80px;
+    color:#ff4d88;
+    text-align:center;
+    width:100%;
+    z-index:5;
+}
+
+/* HEARTS BG */
+.heart{
+    position:absolute;
+    color:#ffb6c1;
+    font-size:45px;
+    animation:blink 1.2s infinite;
+    z-index:0;
+}
+@keyframes blink{
+    0%,100%{opacity:.2}
+    50%{opacity:1}
+}
+
+/* BLUE OVAL BALLOONS */
+.balloon{
+    position:absolute;
+    bottom:-200px;
+    width:90px;
+    height:120px;
+    background:#6ec6ff;
+    border-radius:50% / 60%;
+    transition:4s ease;
+    z-index:2;
+}
+.balloon::after{
+    content:"";
+    position:absolute;
+    bottom:-120px;
+    left:50%;
+    width:2px;
+    height:120px;
+    background:#777;
+    border-radius:50%;
+    transform:translateX(-50%) rotate(8deg);
+}
+.left{ left:4%; }
+.right{ right:4%; }
+.balloon.show{ bottom:65%; }
+
+/* CAKE CENTER */
+.cake{
+    position:absolute;
+    top:-200px;
+    left:50%;
+    transform:translateX(-50%);
+    font-size:140px;
+    transition:1.5s ease;
+    z-index:3;
+}
+.cake.drop{
+    top:48%;
+    animation:bounce 1.8s infinite ease-in-out;
+}
+@keyframes bounce{
+    0%,100%{ transform:translateX(-50%) translateY(0); }
+    50%{ transform:translateX(-50%) translateY(-22px); }
+}
+
+/* GIFT CORNER */
+.gift{
+    position:absolute;
+    bottom:-50px;
+    right:-50px;
+    font-size:130px;
+    cursor:pointer;
+    z-index:4;
+}
+
+/* TEXT ABOVE GIFT */
+.clickText{
+    position:absolute;
+    bottom:120px;
+    right:60px;
+    font-size:16px;
+    font-weight:600;
+    color:#ff4d88;
+    opacity:0;
+    transition:1s;
+    z-index:5;
+}
+
+/* LETTER PAGE */
+.letterPage{
+    position:absolute;
+    inset:0;
+    background:#fff;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    opacity:0;
+    pointer-events:none;
+    padding:30px;
+    overflow:hidden;
+}
+.letterPage.show{
+    opacity:1;
+    pointer-events:auto;
+    transition:2s;
+}
+
+/* FLASHING HEARTS BEHIND LETTER */
+.letterHeart{
+    position:absolute;
+    color:#ffb6c1;
+    animation:flash 2s infinite;
+    filter:blur(2px);
+    z-index:0;
+}
+@keyframes flash{
+    0%,100%{opacity:0.15}
+    50%{opacity:0.6}
+}
+
+/* LETTER TEXT */
+.letter{
+    font-size:22px;
+    max-width:720px;
+    line-height:1.7;
+    color:#444;
+    z-index:2;
+    position:relative;
+}
+
+button{
+    margin-top:40px;
+    padding:15px 40px;
+    font-size:18px;
+    border:none;
+    border-radius:30px;
+    background:#ff4d88;
+    color:white;
+    cursor:pointer;
+    z-index:2;
+    position:relative;
+}
+</style>
+</head>
+<body>
+
+<div class="curve" id="curve">Happy Birthday 💖</div>
+
+<div class="balloon left" id="b1"></div>
+<div class="balloon right" id="b2"></div>
+
+<div class="cake" id="cake">🎂</div>
+
+<div class="gift" id="gift">🎁</div>
+<div class="clickText" id="clickText">Click the gift 🎁</div>
+
+<!-- LETTER PAGE -->
+<div class="letterPage" id="letterPage">
+    <div class="letter">
+        My Beautiful Love 💖🌸<br><br>
+        You are not just beautiful —  
+        you are magic ✨, warmth ☀️, and happiness 💗 in one soul.  
+        Your smile lights my darkest days 🌙  
+        and your eyes hold a universe I never want to leave 💫.  
+        On this special day 🎂, I just want you to know —  
+        you are deeply loved 💝, endlessly cherished,  
+        and forever my favorite person 💞.
+    </div>
+
+    <button 
+style="
+padding:12px 24px;
+font-size:18px;
+background:#7a5c2e;
+color:white;
+border:none;
+border-radius:8px;
+cursor:pointer;"
+onclick="window.location.href='page4.html'">
+Continue ➜
+</button>
+</div>
+
+<script>
+
+/* BACKGROUND HEARTS */
+for(let i=0;i<25;i++){
+    let h=document.createElement("div");
+    h.className="heart";
+    h.innerHTML="💗";
+    h.style.left=Math.random()*100+"vw";
+    h.style.top=Math.random()*100+"vh";
+    document.body.appendChild(h);
+}
+
+/* SEQUENCE */
+setTimeout(()=>{
+    b1.classList.add("show");
+    b2.classList.add("show");
+},1200);
+
+setTimeout(()=>{
+    cake.classList.add("drop");
+},2500);
+
+setTimeout(()=>{
+    clickText.style.opacity=1;
+},4000);
+
+/* GIFT CLICK */
+gift.onclick=()=>{
+
+    // Remove celebration
+    curve.style.opacity = "0";
+    cake.style.opacity = "0";
+    b1.style.opacity = "0";
+    b2.style.opacity = "0";
+    clickText.style.opacity = "0";
+    gift.style.opacity = "0";
+
+    document.querySelectorAll(".heart").forEach(h=>{
+        h.style.opacity = "0";
+    });
+
+    // Show letter page
+    setTimeout(()=>{
+        letterPage.classList.add("show");
+
+        // Hearts behind letter
+        for(let i=0;i<20;i++){
+            let h=document.createElement("div");
+            h.className="letterHeart";
+            h.innerHTML="💗";
+            h.style.left=Math.random()*100+"vw";
+            h.style.top=Math.random()*100+"vh";
+            h.style.fontSize=(40+Math.random()*50)+"px";
+            letterPage.appendChild(h);
+        }
+
+    },1000);
+}
+
+</script>
+
+</body>
+</html>
